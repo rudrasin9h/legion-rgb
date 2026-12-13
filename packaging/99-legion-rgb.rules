@@ -1,0 +1,2 @@
+# This file runs after 73-seat-late.rules. Queue the seat ACL builtin explicitly.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="c195", TAG+="uaccess", RUN{builtin}+="uaccess"

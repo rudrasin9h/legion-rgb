@@ -1,0 +1,18 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: archlinux:base
+    steps:
+      - name: Install native test dependencies
+        run: pacman -Syu --needed --noconfirm git python python-gobject gtk4 libadwaita gstreamer gst-plugins-base
+      - uses: actions/checkout@v4
+      - name: Run tests
+        env:
+          XDG_RUNTIME_DIR: /tmp/legion-rgb-runtime
+        run: |
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          python -m unittest discover -s tests -v

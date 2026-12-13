@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Legion RGB
+Comment=Control keyboard lighting and ambient sync
+Exec=legion-rgb
+Icon=input-keyboard
+Categories=Settings;HardwareSettings;
+Terminal=false

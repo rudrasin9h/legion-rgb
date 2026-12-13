@@ -1,0 +1,13 @@
+[Unit]
+Description=Legion RGB keyboard lighting
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/legion-rgbd
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
