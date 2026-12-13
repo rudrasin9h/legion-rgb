@@ -64,3 +64,4 @@ zone_order = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]
 Run `python -m unittest discover -s tests -v` from the checkout. For an interactive test without a keyboard, run `legion-rgbd --mock` with the normal service stopped, then use the same CLI and panel in your desktop session. Mock mode uses its own state file. The local IPC endpoint is `$XDG_RUNTIME_DIR/legion-rgb/control.sock`.
 
 On hardware, apply a solid color, set zones 1 and 24 to distinct colors, then check off/restore. For ambient, share the monitor and play a fullscreen video with distinct color changes. Confirm that all zones follow the screen average together and the compositor's capture indicator disappears after switching to static. For startup or device-access failures inspect `journalctl --user -u legion-rgbd.service -b`.
+# legion-rgb
